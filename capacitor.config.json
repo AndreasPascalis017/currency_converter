@@ -1,0 +1,13 @@
+{
+  "appId": "app.currencyconverter",
+  "appName": "Currency Converter",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

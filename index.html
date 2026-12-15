@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c6b52" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Convert" />
+    <title>Currency Converter</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <p class="eyebrow">Exchange</p>
+        <h1>Currency Converter</h1>
+        <p class="lede">
+          Convert an amount into another currency. USD is selected by default.
+        </p>
+      </header>
+
+      <div class="layout">
+        <div class="converter-column">
+          <form id="converter" class="card" autocomplete="off">
+            <label class="field">
+              <span>Amount</span>
+              <input
+                id="amount"
+                name="amount"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+                value="1"
+                required
+              />
+            </label>
+
+            <div class="pair">
+              <div class="field">
+                <label for="from">From</label>
+                <div class="combo">
+                  <input
+                    id="from"
+                    name="from"
+                    class="combo-input"
+                    type="text"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="from-list"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Type a name or code"
+                    required
+                    disabled
+                  />
+                  <ul id="from-list" class="combo-list" role="listbox" hidden></ul>
+                </div>
+              </div>
+
+              <button
+                id="swap"
+                class="swap"
+                type="button"
+                aria-label="Swap currencies"
+                disabled
+              >
+                <span aria-hidden="true">⇄</span>
+              </button>
+
+              <div class="field">
+                <label for="to">To</label>
+                <div class="combo">
+                  <input
+                    id="to"
+                    name="to"
+                    class="combo-input"
+                    type="text"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="to-list"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Type a name or code"
+                    required
+                    disabled
+                  />
+                  <ul id="to-list" class="combo-list" role="listbox" hidden></ul>
+                </div>
+              </div>
+            </div>
+
+            <button id="convert" class="convert" type="submit" disabled>
+              Convert
+            </button>
+            <p id="status" class="status" role="status"></p>
+          </form>
+
+          <section id="result" class="result" aria-live="polite" hidden></section>
+        </div>
+
+        <aside class="stats" aria-labelledby="stats-title">
+          <p class="eyebrow">Trend</p>
+          <h2 id="stats-title">Rate over time</h2>
+          <p id="stats-subtitle" class="stats-sub">
+            How the target currency has moved against the source currency.
+          </p>
+
+          <div class="intervals" role="tablist" aria-label="Trend interval">
+            <button
+              type="button"
+              class="interval"
+              role="tab"
+              id="interval-day"
+              data-interval="day"
+              aria-controls="stats-panel"
+              aria-selected="false"
+            >
+              1 day
+            </button>
+            <button
+              type="button"
+              class="interval"
+              role="tab"
+              id="interval-month"
+              data-interval="month"
+              aria-controls="stats-panel"
+              aria-selected="true"
+            >
+              1 month
+            </button>
+            <button
+              type="button"
+              class="interval"
+              role="tab"
+              id="interval-year"
+              data-interval="year"
+              aria-controls="stats-panel"
+              aria-selected="false"
+            >
+              1 year
+            </button>
+          </div>
+
+          <div
+            id="stats-panel"
+            role="tabpanel"
+            aria-labelledby="interval-month"
+          >
+            <p id="stats-status" class="status" role="status"></p>
+            <div id="stats-summary"></div>
+            <div id="stats-chart" class="chart" role="img" hidden></div>
+            <div id="stats-axis" class="axis" hidden></div>
+            <p id="stats-hint" class="hint"></p>
+          </div>
+        </aside>
+      </div>
+
+      <p class="source">
+        Daily rates via Frankfurter. The 1 day line uses hourly market quotes.
+      </p>
+    </main>
+    <script src="rates.js"></script>
+    <script src="app.js"></script>
+    <script>
+      const nativeApp = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+      if ("serviceWorker" in navigator && !nativeApp) {
+        navigator.serviceWorker.register("/sw.js");
+      }
+    </script>
+  </body>
+</html>
