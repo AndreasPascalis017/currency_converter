@@ -81,17 +81,6 @@ h1 {
   letter-spacing: -0.03em;
 }
 
-.lede,
-.source {
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.lede {
-  max-width: 42ch;
-  margin: 12px 0 0;
-}
-
 .card,
 .result,
 .stats {
@@ -408,11 +397,6 @@ button:focus-visible {
   text-align: right;
 }
 
-.source {
-  margin: 18px 4px 0;
-  font-size: 0.85rem;
-}
-
 @media (max-width: 860px) {
   .app {
     padding-top: 36px;
@@ -432,10 +416,6 @@ button:focus-visible {
 
   h1 {
     font-size: 2rem;
-  }
-
-  .lede {
-    font-size: 0.95rem;
   }
 
   .card,
